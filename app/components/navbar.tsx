@@ -1,55 +1,44 @@
 "use client";
 
 import { useSession, signIn, signOut } from "next-auth/react";
-import { useI18n, useChangeLocale, useCurrentLocale } from "@/i18n/client";
+import Link from "next/link";
 
 export function Navbar() {
   const { data: session } = useSession();
-  const t = useI18n();
-  const changeLocale = useChangeLocale();
-  const currentLocale = useCurrentLocale();
-
-  const handleChangeLanguage = (lang: "en" | "ar") => {
-    localStorage.setItem("locale", lang);
-    changeLocale(lang);
-  };
 
   return (
-    <div className="flex justify-between py-4 px-10 bg-gray-200 dark:bg-gray-800">
-      <h1 className="text-3xl font-bold mb-4">
-        {t("welcome") + (session ? `, ${session.user?.name}` : `, ${t("guest")}`)}
+    <nav className="flex items-center justify-between px-10 py-4 bg-gray-100 dark:bg-gray-800 shadow-md">
+      <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">
+        MyApp
       </h1>
 
-      <div className="flex gap-4 items-center">
+      <div className="flex items-center gap-6">
+        <div className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
+          <Link href="/en" className="hover:text-blue-500 font-medium">
+            English
+          </Link>
+          <span>|</span>
+          <Link href="/ar" className="hover:text-blue-500 font-medium">
+            العربية
+          </Link>
+        </div>
+
         {session ? (
           <button
-            className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
             onClick={() => signOut()}
+            className="px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg font-medium"
           >
-            {t("logout")}
+            Sign Out
           </button>
         ) : (
           <button
-            className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
             onClick={() => signIn()}
+            className="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg font-medium"
           >
-            {t("login")}
+            Sign In
           </button>
         )}
-
-        <button
-          className={`px-3 py-1 border rounded ${currentLocale === "en" ? "bg-blue-100 dark:bg-blue-900" : ""}`}
-          onClick={() => handleChangeLanguage("en")}
-        >
-          EN
-        </button>
-        <button
-          className={`px-3 py-1 border rounded ${currentLocale === "ar" ? "bg-blue-100 dark:bg-blue-900" : ""}`}
-          onClick={() => handleChangeLanguage("ar")}
-        >
-          AR
-        </button>
       </div>
-    </div>
+    </nav>
   );
 }
